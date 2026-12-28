@@ -4,13 +4,13 @@ import (
   "fmt"
   "sort"
 
-  "gopkg.in/urfave/cli.v2"
+  "github.com/urfave/cli/v2"
 
   howler "github.com/sferris/howler-controller"
 )
 
 func showJoystickButtons(c *cli.Context) error {
-  fmt.Println("Valid joystick buttons:\n")
+  fmt.Print("Valid joystick buttons:\n")
   fmt.Println( JoystickButtons() );
   return nil
 }

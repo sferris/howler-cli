@@ -60,7 +60,7 @@ func ControlFunctionNames() string {
     w += len(value)
     if w >= (columns) {
       w=0
-      result += fmt.Sprintf("%s")
+      result += "\n"
     }
   }
 

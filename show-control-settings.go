@@ -4,7 +4,7 @@ import (
   "fmt"
   _"strings"
 
-  "gopkg.in/urfave/cli.v2"
+  "github.com/urfave/cli/v2"
 
   howler "github.com/sferris/howler-controller"
 )

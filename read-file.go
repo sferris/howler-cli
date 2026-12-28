@@ -7,7 +7,7 @@ import (
   "time"
 
   "gopkg.in/yaml.v2"
-  "gopkg.in/urfave/cli.v2"
+  "github.com/urfave/cli/v2"
 
   "github.com/sferris/howler-controller/color"
 )
@@ -17,10 +17,10 @@ var colors = color.ColorMap
 type FileStruct struct {
   Path    string
 
-  Game    string                       `yaml: "game"`
-  Colors  *map[string]color.RGBStruct  `yaml: "colors,omitempty"`
-  Leds    []LEDStruct                  `yaml: "leds"`
-  Inputs  []InputStruct                `yaml: "inputs"`
+  Game    string                       `yaml:"game"`
+  Colors  *map[string]color.RGBStruct  `yaml:"colors,omitempty"`
+  Leds    []LEDStruct                  `yaml:"leds"`
+  Inputs  []InputStruct                `yaml:"inputs"`
 }
 
 func readFile(c *cli.Context) error {

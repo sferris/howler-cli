@@ -4,13 +4,13 @@ import (
   "fmt"
   "sort"
 
-  "gopkg.in/urfave/cli.v2"
+  "github.com/urfave/cli/v2"
 
   howler "github.com/sferris/howler-controller"
 )
 
 func showMouseButtons(c *cli.Context) error {
-  fmt.Println("Valid mouse buttons:\n")
+  fmt.Print("Valid mouse buttons:\n")
   fmt.Println( MouseButtons() );
   return nil
 }

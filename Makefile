@@ -1,20 +1,15 @@
-NULL=
-gopath=$(GOPATH)
+.PHONY: all build test vet clean
 
-#VERSION=`git describe --tags`
-#BUILD=`date +%FT%T%z`
+all: build
 
-PACKAGES=\
-	"github.com/google/gousb"                \
-	"github.com/sferris/howler-controller"   \
-	"gopkg.in/yaml.v2"                       \
-	"gopkg.in/urfave/cli.v2"                 \
-	"golang.org/x/sys/unix"                  \
-	$(NULL)
+build:
+	go build -o howler-cli .
 
-all: $(PACKAGES)
-	GOPATH=$(gopath) go build 
+test:
+	go test ./...
 
-$(PACKAGES): 
-	GOPATH=$(gopath) go get $@
+vet:
+	go vet ./...
+
 clean:
+	rm -f howler-cli

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # go.mod uses a replace directive pointing at the sibling
+      # howler-controller checkout (no tagged release exists yet).
+      - uses: actions/checkout@v4
+        with:
+          path: howler-cli
+      - uses: actions/checkout@v4
+        with:
+          repository: sferris/howler-controller
+          path: howler-controller
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: true
+          cache-dependency-path: howler-cli/go.sum
+      - name: Install libusb (required by gousb CGo bindings)
+        run: sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev
+      - working-directory: howler-cli
+        run: go vet ./...
+      - working-directory: howler-cli
+        run: go test ./...
+      - working-directory: howler-cli
+        run: go build -o howler-cli .
