@@ -272,8 +272,8 @@ var app = &cli.App{
 		{
 			Name:        "show-led-settings",
 			Aliases:     []string{"led-settings"},
-			Usage:       "Display the controller LED strtings",
-			Description: "Display the controller LED strtings",
+			Usage:       "Display the controller LED strings",
+			Description: "Display the controller LED strings",
 
 			Action: showLEDSettings,
 		},
@@ -282,73 +282,71 @@ var app = &cli.App{
 		{
 			Name:        "show-control-settings",
 			Aliases:     []string{"control-settings"},
-			Usage:       "Display the controller LED strtings",
-			Description: "Display the controller LED strtings",
+			Usage:       "Display the controller input settings",
+			Description: "Display the controller input settings",
 
 			Action: showControlSettings,
 		},
 
-		/*
-		   // \
-		   //  > Show possible keyboard key values
-		   // /
-		   {
-		     Name:        "show-keyboard-keys",
-		     Usage:       "Show the valid keyboard keys",
-		     Aliases:     []string{"show-keys"},
-		     Description: "This shows the list of valid keyboard key names",
+		// \
+		//  > Show possible keyboard key values
+		// /
+		{
+			Name:        "show-keyboard-keys",
+			Usage:       "Show the valid keyboard keys",
+			Aliases:     []string{"show-keys"},
+			Description: "This shows the list of valid keyboard key names",
 
-		     Action: showKeyboardKeys,
-		   },
+			Action: showKeyboardKeys,
+		},
 
-		   // \
-		   //  > Show possible keyboard modifier values
-		   // /
-		   {
-		     Name:        "show-keyboard-modifiers",
-		     Usage:       "Show the valid keyboard modifier names",
-		     Aliases:     []string{"show-modifiers"},
-		     Description: "This shows the list of valid keyboard modifier names",
+		// \
+		//  > Show possible keyboard modifier values
+		// /
+		{
+			Name:        "show-keyboard-modifiers",
+			Usage:       "Show the valid keyboard modifier names",
+			Aliases:     []string{"show-modifiers"},
+			Description: "This shows the list of valid keyboard modifier names",
 
-		     Action: showKeyboardModifiers,
-		   },
+			Action: showKeyboardModifiers,
+		},
 
-		   // \
-		   //  > Show possible mouse button values
-		   // /
-		   {
-		     Name:        "show-mouse-buttons",
-		     Usage:       "Show the valid mouse buttons",
-		     Aliases:     []string{"show-mouse"},
-		     Description: "This shows the list of valid mouse buttons",
+		// \
+		//  > Show possible mouse button values
+		// /
+		{
+			Name:        "show-mouse-buttons",
+			Usage:       "Show the valid mouse buttons",
+			Aliases:     []string{"show-mouse"},
+			Description: "This shows the list of valid mouse buttons",
 
-		     Action: showMouseButtons,
-		   },
+			Action: showMouseButtons,
+		},
 
-		   // \
-		   //  > Show possible joystick button values
-		   // /
-		   {
-		     Name:        "show-joystick-buttons",
-		     Usage:       "Show the valid joystick buttons",
-		     Aliases:     []string{"show-joystick"},
-		     Description: "This shows the list of valid joystick buttons",
+		// \
+		//  > Show possible joystick button values
+		// /
+		{
+			Name:        "show-joystick-buttons",
+			Usage:       "Show the valid joystick buttons",
+			Aliases:     []string{"show-joystick"},
+			Description: "This shows the list of valid joystick buttons",
 
-		     Action: showJoystickButtons,
-		   },
+			Action: showJoystickButtons,
+		},
 
-		   // \
-		   //  > Show possible inputs
-		   // /
-		   {
-		     Name:        "show-control-inputs",
-		     Usage:       "Show the valid control inputs (context dependent)",
-		     Aliases:     []string{"showci"},
-		     Description: "This will show the possible inputs for configuring inputs, or settings LEDs",
+		// \
+		//  > Show possible inputs
+		// /
+		{
+			Name:        "show-control-inputs",
+			Usage:       "Show the valid control inputs (context dependent)",
+			Aliases:     []string{"showci"},
+			Description: "This will show the possible inputs for configuring inputs, or settings LEDs",
 
-		     Action: showControlInputs,
-		   },
-		*/
+			Action: showControlInputs,
+		},
 
 		// \
 		//  > Show firmware version
@@ -366,16 +364,31 @@ var app = &cli.App{
 
 var controller *howler.HowlerDevice
 
+// openController lazily opens the device selected by the global
+// --device flag, exactly once per process. Actions that need the
+// device call it first; listing actions (show-keyboard-keys, etc.)
+// never touch the hardware.
+func openController() error {
+	if controller == nil {
+		var err error
+		controller, err = howler.OpenDevice(device)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func main() {
 	log.SetFlags(0)
-	//log.SetOutput(ioutil.Discard)
 
-	err := app.Run(os.Args)
-	if err != nil {
+	defer func() {
+		if controller != nil {
+			controller.Close()
+		}
+	}()
+
+	if err := app.Run(os.Args); err != nil {
 		log.Fatal(err.Error())
-	}
-
-	if controller != nil {
-		controller.Close()
 	}
 }

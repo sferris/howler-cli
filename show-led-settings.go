@@ -1,30 +1,23 @@
-
 package main
 
 import (
-  "fmt"
-  _"strings"
+	"fmt"
 
-  "github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v2"
 
-  "github.com/sferris/howler-controller"
+	"github.com/sferris/howler-controller"
 )
 
 func showLEDSettings(c *cli.Context) error {
-  for led := howler.LedMin; led < howler.LedMax; led++ {
-    var err error
+	if err := openController(); err != nil {
+		return err
+	}
 
-    if controller == nil {
-      controller, err = howler.OpenDevice(device)
-      if err != nil {
-        return err
-      }
-    }
+	for led := howler.LedMin; led < howler.LedMax; led++ {
+		c, _ := controller.GetLEDColor(howler.LedInputs(led))
+		fmt.Printf("Led %-15s %s\n",
+			fmt.Sprintf("%s:", howler.LedInputs(led)), c.ToIntString())
+	}
 
-    c, _ := controller.GetLEDColor(howler.LedInputs(led))
-    fmt.Printf("Led %-15s %s\n", 
-      fmt.Sprintf("%s:", howler.LedInputs(led)), c.ToIntString())
-  }
-
-  return nil
+	return nil
 }

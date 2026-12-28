@@ -1,43 +1,43 @@
 package main
 
 import (
-  "fmt"
-  "sort"
+	"fmt"
+	"sort"
 
-  "github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v2"
 
-  howler "github.com/sferris/howler-controller"
+	howler "github.com/sferris/howler-controller"
 )
 
 func showJoystickButtons(c *cli.Context) error {
-  fmt.Print("Valid joystick buttons:\n")
-  fmt.Println( JoystickButtons() );
-  return nil
+	fmt.Print("Valid joystick buttons:\n")
+	fmt.Println(JoystickButtons())
+	return nil
 }
 
 func JoystickButtons() string {
-  var result string
+	var result string
 
-  var keys []int
-  for k := range howler.JoystickButtonNames {
-    keys = append(keys, int(k))
-  }
+	var keys []int
+	for k := range howler.JoystickButtonNames {
+		keys = append(keys, int(k))
+	}
 
-  sort.Ints(keys)
+	sort.Ints(keys)
 
-  w := 0
-  for _, k := range keys {
-    value := fmt.Sprintf("%s, ", howler.JoystickButtonNames[howler.JoystickButtons(k)])
+	w := 0
+	for _, k := range keys {
+		value := fmt.Sprintf("%s, ", howler.JoystickButtonNames[howler.JoystickButtons(k)])
 
-    result += value
+		result += value
 
-    w += len(value)
-    if w >= (columns-20) {
-      w=0
-      result += fmt.Sprintln()
-    }
+		w += len(value)
+		if w >= (columns - 20) {
+			w = 0
+			result += fmt.Sprintln()
+		}
 
-  }
+	}
 
-  return result + fmt.Sprintln()
+	return result + fmt.Sprintln()
 }
